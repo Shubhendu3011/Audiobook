@@ -28,32 +28,58 @@ ENV/
 env.bak/
 venv.bak/
 
-# Environment variables
+# Environment Variables
 .env
 .env.local
-.env.production
+.env.development.local
+.env.test.local
+.env.production.local
 
-# Google Cloud credentials
+# Credentials and API Keys
 credentials.json
-*.json
+*.key
+*.pem
+*.p12
+*.pfx
 
 # Database
 *.db
 *.sqlite
 *.sqlite3
 
-# Audio files
+# Audio and Media Files
 uploads/
-transcripts/
+*.mp3
+*.wav
+*.aiff
+*.m4a
+*.flac
+*.ogg
+*.webm
+*.mp4
+*.avi
+*.mov
 
-# IDE
+# Transcripts
+transcripts/
+*.txt
+*.srt
+*.vtt
+
+# Temporary Files
+*.tmp
+*.temp
+temp/
+tmp/
+
+# IDE and Editor Files
 .vscode/
 .idea/
 *.swp
 *.swo
 *~
 
-# OS
+# OS Generated Files
 .DS_Store
 .DS_Store?
 ._*
@@ -66,6 +92,61 @@ Thumbs.db
 *.log
 logs/
 
-# Temporary files
-*.tmp
-*.temp 
+# Node modules (if any)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Coverage reports
+htmlcov/
+.tox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+.hypothesis/
+.pytest_cache/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# pyenv
+.python-version
+
+# Flask
+instance/
+.webassets-cache
+
+# Scrapy stuff:
+.scrapy
+
+# Sphinx documentation
+docs/_build/
+
+# PyBuilder
+target/
+
+# Celery stuff
+celerybeat-schedule
+celerybeat.pid
+
+# SageMath parsed files
+*.sage.py
+
+# Spyder project settings
+.spyderproject
+.spyproject
+
+# Rope project settings
+.ropeproject
+
+# mkdocs documentation
+/site
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json 

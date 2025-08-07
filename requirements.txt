@@ -2,6 +2,10 @@ Flask==2.3.3
 google-cloud-speech==2.21.0
 pydub==0.25.1
 Flask-CORS==4.0.0
+Flask-SocketIO==5.3.6
 Werkzeug==2.3.7
 python-dotenv==1.0.0
-gunicorn==21.2.0 
+gunicorn==21.2.0
+openai-whisper
+requests==2.32.4
+eventlet==0.35.2 

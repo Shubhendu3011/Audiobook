@@ -11,6 +11,7 @@ class TranscriptApp {
         this.bindEvents();
         this.loadTranscripts();
         this.setupAudioPlayer();
+        this.loadServices();
     }
 
     bindEvents() {
@@ -28,6 +29,9 @@ class TranscriptApp {
         
         // File input change
         document.getElementById('audioFile').addEventListener('change', (e) => this.handleFileSelect(e));
+        
+        // Service selection change
+        document.getElementById('serviceSelect').addEventListener('change', (e) => this.handleServiceChange(e));
     }
 
     setupAudioPlayer() {
@@ -173,6 +177,56 @@ class TranscriptApp {
             
         } catch (error) {
             this.showAlert(`Failed to load transcripts: ${error.message}`, 'error');
+        }
+    }
+
+    async loadServices() {
+        try {
+            const response = await fetch('/services');
+            const services = await response.json();
+            this.updateServiceOptions(services);
+        } catch (error) {
+            console.log('Failed to load services, using defaults');
+        }
+    }
+
+    updateServiceOptions(services) {
+        const serviceSelect = document.getElementById('serviceSelect');
+        const serviceInfo = document.getElementById('serviceInfo');
+        
+        // Clear existing options
+        serviceSelect.innerHTML = '<option value="auto">Auto (Best Available)</option>';
+        
+        let infoText = '';
+        
+        services.forEach(service => {
+            const option = document.createElement('option');
+            option.value = service.id;
+            option.textContent = service.name;
+            serviceSelect.appendChild(option);
+            
+            if (service.id === 'whisper') {
+                infoText += 'Whisper: Free, offline, slower. ';
+            } else if (service.id === 'google') {
+                infoText += 'Google: Fast, requires credentials. ';
+            }
+        });
+        
+        if (infoText) {
+            serviceInfo.textContent = infoText;
+        }
+    }
+
+    handleServiceChange(event) {
+        const selectedService = event.target.value;
+        const serviceInfo = document.getElementById('serviceInfo');
+        
+        if (selectedService === 'whisper') {
+            serviceInfo.textContent = 'Whisper: Free, offline transcription. Slower but no credentials needed.';
+        } else if (selectedService === 'google') {
+            serviceInfo.textContent = 'Google: Fast cloud transcription. Requires Google Cloud credentials.';
+        } else {
+            serviceInfo.textContent = 'Auto: Will use the best available service.';
         }
     }
 

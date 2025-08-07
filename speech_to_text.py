@@ -12,7 +12,10 @@ class SpeechToText:
         if not Config.GOOGLE_APPLICATION_CREDENTIALS:
             raise ValueError("GOOGLE_APPLICATION_CREDENTIALS environment variable not set")
         
-        self.client = speech.SpeechClient()
+        try:
+            self.client = speech.SpeechClient()
+        except Exception as e:
+            raise ValueError(f"Failed to initialize Speech-to-Text client: {str(e)}")
     
     def convert_audio_format(self, audio_path):
         """Convert audio to the required format for Google Speech API"""

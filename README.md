@@ -1,10 +1,21 @@
 # Audio-to-Text Searchable Transcript Tool
 
-A web application that converts audio files to searchable text transcripts using Google Speech-to-Text API, built with Python Flask and SQLite.
+A web application that converts audio files to searchable text transcripts using **Google Speech-to-Text API** or **OpenAI Whisper** (offline), built with Python Flask and SQLite.
+
+## 🆕 **New: Multilingual Speech Translation System!**
+
+This project now supports **complete multilingual speech translation**:
+
+- **🤖 OpenAI Whisper** (🆓 Free, Offline) - 99+ languages, no API keys required!
+- **☁️ Google Speech-to-Text** (Fast, Cloud-based) - Requires Google Cloud credentials
+- **🌐 Multiple Translation Providers** - Google Translate, LibreTranslate, DeepL, Azure
+- **🎤 Live Streaming** - Real-time microphone transcription and translation
+- **🔍 Auto Language Detection** - Automatically detects spoken language
+- **⚡ Real-time Translation** - Instant translation as you speak
 
 ## 🎯 **Project Overview**
 
-**Technologies**: Python, Google Speech-to-Text API, Flask, SQLite, HTML/CSS/JavaScript
+**Technologies**: Python, OpenAI Whisper, Google Speech-to-Text API, Multiple Translation APIs, Flask, Flask-SocketIO, WebRTC, SQLite, HTML/CSS/JavaScript
 
 ## ✅ **Step-by-Step Implementation Plan**
 
@@ -94,8 +105,44 @@ A web application that converts audio files to searchable text transcripts using
 
 ### Prerequisites
 - Python 3.8+
-- Google Cloud Account
-- Google Speech-to-Text API enabled
+- **For Whisper (Recommended)**: No additional setup required!
+- **For Google Speech-to-Text**: Google Cloud Account + Speech-to-Text API enabled
+
+## 🚀 **Features**
+
+### 🤖 **OpenAI Whisper (Offline)**
+- ✅ **Free and offline** - No API keys or internet required after setup
+- ✅ **99+ languages supported** - Automatic language detection
+- ✅ **Multiple model sizes** - tiny, base, small, medium, large
+- ✅ **Word-level timestamps** - Precise timing for each word
+- ✅ **High accuracy** - State-of-the-art speech recognition
+- ⚠️ **Slower processing** - CPU-based (faster with GPU)
+
+### ☁️ **Google Speech-to-Text (Cloud)**
+- ✅ **Fast processing** - Optimized cloud infrastructure
+- ✅ **Real-time transcription** - Low latency
+- ✅ **Advanced features** - Speaker diarization, custom models
+- ❌ **Requires credentials** - Google Cloud setup needed
+- ❌ **Internet required** - Cloud-based service
+- ❌ **Usage costs** - Pay per minute of audio
+
+### 🎯 **Core Features**
+- 📁 **File upload** - Support for MP3, WAV, M4A, FLAC, OGG
+- 🔍 **Search transcripts** - Find specific words or phrases
+- ⏱️ **Word timestamps** - Click to jump to specific parts
+- 🎵 **Audio playback** - Synchronized with transcript highlighting
+- 💾 **Database storage** - SQLite for persistent storage
+- 🌐 **Web interface** - Modern, responsive UI
+
+### 🆕 **Multilingual Features**
+- 🎤 **Live streaming** - Real-time microphone transcription
+- 🌍 **99+ languages** - Whisper supports 99+ languages automatically
+- 🔍 **Auto language detection** - Automatically detects spoken language
+- 🌐 **Multiple translation providers** - Google, LibreTranslate, DeepL, Azure
+- ⚡ **Real-time translation** - Instant translation as you speak
+- 🔄 **Language pairs** - Translate between any supported language pair
+- 📱 **WebRTC support** - Browser-based microphone access
+- 🎯 **High accuracy** - State-of-the-art speech recognition and translation
 
 ### Installation
 1. Clone this repository
